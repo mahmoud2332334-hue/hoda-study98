@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هنذاكر مع حوده السميعى - تانية ثانوي عام</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-text: #062233;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.14);
+      --bad: #dc2626;
+      --bad-bg: rgba(220, 38, 38, 0.14);
+      --easy: #0284c7;
+      --mid: #0d9488;
+      --hard: #d97706;
+      --top: #e11d48;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #151e32;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #293548;
+      --accent: #38bdf8;
+      --accent-text: #062233;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.14);
+      --easy: #38bdf8;
+      --mid: #2dd4bf;
+      --hard: #fbbf24;
+      --top: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 18px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; }
+    .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+    .stat-ico {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: var(--surface-2); font-size: 1.15rem;
+    }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .section-title { font-size: 1.15rem; font-weight: 800; margin: 0; }
+    .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .pill.easy { color: var(--easy); border-color: var(--easy); }
+    .pill.mid { color: var(--mid); border-color: var(--mid); }
+    .pill.hard { color: var(--hard); border-color: var(--hard); }
+    .pill.top { color: var(--top); border-color: var(--top); }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) {
+      .subjects-grid { grid-template-columns: 1fr; }
+    }
+    .subj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .subj-top { display: flex; gap: 12px; align-items: flex-start; }
+    .subj-ico {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .subj-name { margin: 0; font-size: 1.1rem; font-weight: 800; }
+    .subj-desc { margin: 2px 0 0; color: var(--muted); font-size: 0.86rem; }
+    .subj-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tier {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .tier span { display: block; color: var(--muted); font-size: 0.74rem; }
+    .start-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .celebrate-banner {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .opt {
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+    .opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+    .fb {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .fb.ok { background: var(--ok-bg); color: var(--ok); }
+    .fb.bad { background: var(--bad-bg); color: var(--bad); }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="wrap">
+    <header class="panel">
+      <div class="header-top">
+        <div>
+          <h1>هنذاكر مع حوده السميعى - تانية ثانوي عام</h1>
+          <p class="subtitle" id="headerSubtitle"></p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="themeBtn" type="button">الوضع النهاري</button>
+          <button class="btn btn-danger" id="resetAllBtn" type="button">مسح كل التقدم</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <div class="section-bar">
+      <h2 class="section-title">المواد الأساسية (المضافة للمجموع)</h2>
+      <div class="legend">
+        <span class="pill easy">1-5 خفيفة</span>
+        <span class="pill mid">6-10 متوسطة</span>
+        <span class="pill hard">11-15 قوية</span>
+        <span class="pill top">16-20 أوائل</span>
+      </div>
+    </div>
+    <main class="subjects-grid" id="coreGrid"></main>
+
+    <div class="section-bar">
+      <h2 class="section-title">المواد غير المضافة للمجموع</h2>
+    </div>
+    <section class="subjects-grid" id="nonCoreGrid"></section>
+
+    <section class="panel" id="quizPanel" style="display:none;"></section>
+  </div>
+
+  <script>
+    const SUBJECT_META = [
+      { id: 'arabic', name: 'اللغة العربية', group: 'core', icon: '📖', desc: 'قصة وإسلاماه • نحو • بلاغة • أدب (ترم أول)' },
+      { id: 'physics', name: 'الفيزياء', group: 'core', icon: '⚡', desc: 'الموجات • الضوء • الانعكاس والانكسار • التداخل والحيود' },
+      { id: 'chemistry', name: 'الكيمياء', group: 'core', icon: '🧪', desc: 'بنية الذرة • أعداد الكم • الجدول الدوري • التدرج في الخواص' },
+      { id: 'math', name: 'الرياضيات', group: 'core', icon: '📐', desc: 'النهايات • الدوال الحقيقية • الأسس واللوغاريتمات • حساب المثلثات' },
+      { id: 'history', name: 'التاريخ', group: 'core', icon: '🏛️', desc: 'شبه الجزيرة العربية • ظهور الإسلام • بناء الدولة • الخلفاء الراشدون' },
+      { id: 'english', name: 'اللغة الإنجليزية', group: 'core', icon: '🌐', desc: 'Necessity & Prohibition • Comparatives • Future Forms • Vocabulary' },
+      { id: 'religion', name: 'التربية الدينية', group: 'noncore', icon: '🕌', desc: 'العقيدة • القيم • السيرة • أحكام وتطبيقات' },
+      { id: 'national', name: 'التربية الوطنية', group: 'noncore', icon: '🇪🇬', desc: 'الدستور • المواطنة • الفصل بين السلطات • المشاركة' },
+      { id: 'second_lang', name: 'اللغة الأجنبية الثانية', group: 'noncore', icon: '🗣️', desc: 'قواعد أساسية • مفردات • مواقف يومية • فهم مقروء' }
+    ];
+
+    function make20(subjectName, bank) {
+      const tiers = ['خفيفة', 'متوسطة', 'قوية', 'أوائل'];
+      const out = [];
+      for (let i = 0; i < 20; i++) {
+        const base = bank[i % bank.length];
+        const tier = tiers[Math.floor(i / 5)];
+        out.push({
+          q: i < bank.length ? base.q : `[${tier} - ${subjectName}] ${base.q}`,
+          o: base.o,
+          a: base.a
+        });
+      }
+      return out;
+    }
+
+    const BANK = {
+      arabic: make20('اللغة العربية', [
+        { q: 'النداء «وإسلاماه» في القصة يعبّر أساساً عن:', o: ['وحدة واستنفار عام', 'تفرقة إقليمية', 'انسحاب مبكر'], a: 0 },
+        { q: 'التشبيه البليغ يختصر:', o: ['المشبه والمشبه به دون أداة أو وجه شبه', 'الأداة فقط', 'المشبه فقط'], a: 0 },
+        { q: 'الاستعارة المكنية تحذف المشبه به وتُبقي:', o: ['لازمة من لوازمه', 'الأداة', 'حرف الجر'], a: 0 },
+        { q: 'الطباق والمقابلة من:', o: ['المحسنات المعنوية', 'المحسنات اللفظية', 'علامات الترقيم'], a: 0 },
+        { q: 'جزم المضارع في جواب الطلب يشترط:', o: ['سبق الطلب وأن يكون المترتب محبوباً', 'النفي', 'وجود حرف عطف'], a: 0 }
+      ]),
+      physics: make20('الفيزياء', [
+        { q: 'وحدة قياس التردد في النظام الدولي هي:', o: ['الهرتز', 'الجول', 'النيوتن'], a: 0 },
+        { q: 'الموجة الطولية تهتز فيها جزيئات الوسط:', o: ['في اتجاه انتشار الموجة نفسه', 'عمودياً على الانتشار', 'بلا اهتزاز'], a: 0 },
+        { q: 'العلاقة بين السرعة والتردد والطول الموجي:', o: ['v = f × λ', 'v = f / λ', 'v = λ / f'], a: 0 },
+        { q: 'الانعكاس الكلي الداخلي يتطلب الانتقال من وسط:', o: ['أكبر كثافة ضوئية إلى أقل', 'أقل كثافة إلى أكبر', 'فراغ إلى فراغ'], a: 0 },
+        { q: 'عند انتقال موجة بين وسطين يثبت غالباً:', o: ['التردد', 'الطول الموجي', 'السرعة'], a: 0 }
+      ]),
+      chemistry: make20('الكيمياء', [
+        { q: 'الرابطة التساهمية التناسقية تعتمد على:', o: ['زوج إلكترونات من ذرة مانحة', 'تجاذب أيوني مباشر', 'فقد إلكترونين'], a: 0 },
+        { q: 'في الجدول الدوري، يميل نصف القطر للدورة إلى:', o: ['النقصان من اليسار لليمين', 'الزيادة المستمرة', 'الثبات التام'], a: 0 },
+        { q: 'أعلى العناصر سالبية كهربائية هو:', o: ['الفلور', 'الصوديوم', 'البوتاسيوم'], a: 0 },
+        { q: 'التهجين sp3 ينتج عنه شكل فراغي:', o: ['رباعي الأوجه', 'خطي', 'مستوٍ مثلثي'], a: 0 },
+        { q: 'الرابطة الهيدروجينية تظهر بوضوح في:', o: ['الماء', 'الميثان', 'الكلور'], a: 0 }
+      ]),
+      math: make20('الرياضيات', [
+        { q: 'نهاية الدالة عند نقطة تعني:', o: ['القيمة التي تقترب منها الدالة', 'قيمة المشتقة دائماً', 'نقطة التقاطع مع الصادات'], a: 0 },
+        { q: 'في حساب المثلثات، قانون الجيب يربط الضلع بـ:', o: ['جيب الزاوية المقابلة له', 'مربع الضلع الآخر', 'محيط المثلث'], a: 0 },
+        { q: 'الضرب في المرافق يُستخدم لإزالة:', o: ['عدم التعيين الجذري', 'المتغيرات كلها', 'الإشارة السالبة'], a: 0 },
+        { q: 'شرط اتصال دالة عند نقطة يشمل:', o: ['وجود النهاية وتساويها لقيمة الدالة', 'أن تكون خطية فقط', 'أن تكون زوجية'], a: 0 },
+        { q: 'في النهايات عند اللانهاية، نقسم غالباً على:', o: ['أعلى قوة للمتغير في المقام', 'أصغر ثابت', 'معامل السين'], a: 0 }
+      ]),
+      history: make20('التاريخ', [
+        { q: 'ركّزت صحيفة المدينة بعد الهجرة على:', o: ['تنظيم التعايش والدفاع المشترك', 'إلغاء التجارة', 'العزلة'], a: 0 },
+        { q: 'نشأ نظام الدواوين لتنظيم:', o: ['السجلات المالية والإدارية والعسكرية', 'الرحلات الترفيهية', 'الأسعار فقط'], a: 0 },
+        { q: 'كان صلح الحديبية مكسباً سياسياً لأنه:', o: ['أقرّ بكيان الدولة وفتح مجال الدعوة', 'أنهى الوجود الإسلامي', 'منع التحالفات'], a: 0 },
+        { q: 'الاعتماد على الشورى في اختيار الولاة يعكس:', o: ['المسؤولية الإدارية والرقابة', 'الاستبداد', 'غياب القانون'], a: 0 },
+        { q: 'تُقاس قوة الدولة في المصادر التاريخية بـ:', o: ['تماسك الجبهة الداخلية وعدالة الإدارة', 'طول الخطابات فقط', 'كثرة الشعارات'], a: 0 }
+      ]),
+      english: make20('اللغة الإنجليزية', [
+        { q: 'A synonym for "reliable" is:', o: ['dependable', 'careless', 'reluctant'], a: 0 },
+        { q: 'Passive of "They built the bridge" is:', o: ['The bridge was built', 'The bridge is built', 'The bridge has built'], a: 0 },
+        { q: 'Conditional type 3 expresses:', o: ['an unreal past result', 'a general truth', 'a future plan'], a: 0 },
+        { q: '"Despite" is followed by:', o: ['a noun or gerund', 'a full clause only', 'a question mark'], a: 0 },
+        { q: 'In reported speech, "will" usually shifts to:', o: ['would', 'shall', 'must'], a: 0 }
+      ]),
+      religion: make20('التربية الدينية', [
+        { q: 'الأمانة في العمل والعبادة تعني:', o: ['أداء الحقوق بإتقان دون نقصان', 'الانتقاء حسب المصلحة', 'التأجيل الدائم'], a: 0 },
+        { q: 'الصدق في القول والفعل يرتبط بـ:', o: ['بناء الثقة واستقرار العلاقات', 'المجاملة الكاذبة', 'المراوغة'], a: 0 },
+        { q: 'الوسطية في السلوك تعني:', o: ['الاعتدال بلا إفراط ولا تفريط', 'الجمود', 'التساهل في الواجبات'], a: 0 },
+        { q: 'التكافل الاجتماعي يظهر في:', o: ['مساندة المحتاجين وقضاء الحوائج', 'الانعزال', 'الاحتكار'], a: 0 },
+        { q: 'آداب الحوار والاختلاف تقتضي:', o: ['الاحترام والرد بالحجة', 'مقاطعة المخالف', 'الشخصنة'], a: 0 }
+      ]),
+      national: make20('التربية الوطنية', [
+        { q: 'الدستور يمثل:', o: ['الوثيقة القانونية الأسمى المنظمة للدولة', 'لائحة داخلية مؤقتة', 'رأياً فردياً'], a: 0 },
+        { q: 'المواطنة الفاعلة تجمع بين:', o: ['الحقوق والواجبات والمشاركة المسؤولة', 'المطالب فقط', 'اللامبالاة'], a: 0 },
+        { q: 'الفصل بين السلطات يهدف إلى:', o: ['التوازن والرقابة ومنع الاستبداد', 'تعطيل الخدمات', 'إلغاء القضاء'], a: 0 },
+        { q: 'سيادة القانون تعني:', o: ['خضوع الجميع للقانون دون استثناء', 'تطبيق القانون على فئة فقط', 'تفسيره حسب الهوى'], a: 0 },
+        { q: 'حماية المال العام واجب:', o: ['وطني وقانوني على الجميع', 'اختياري', 'مؤقت'], a: 0 }
+      ]),
+      second_lang: make20('اللغة الأجنبية الثانية', [
+        { q: 'Greetings in a formal context usually use:', o: ['polite standard expressions', 'slang abbreviations', 'no punctuation'], a: 0 },
+        { q: 'A daily routine sentence uses:', o: ['present simple', 'past continuous', 'imperative only'], a: 0 },
+        { q: 'Time expressions help identify:', o: ['the correct verb tense', 'the author name', 'the country code'], a: 0 },
+        { q: 'Reading comprehension starts with:', o: ['identifying the main topic and keywords', 'guessing without reading', 'ignoring connectors'], a: 0 },
+        { q: 'Linking words like "and / but / because" show:', o: ['logical relationships between clauses', 'decoration only', 'spelling rules'], a: 0 }
+      ])
+    };
+
+    const STORAGE_KEY = 'hoda_9subj_progress_v2';
+    const THEME_KEY = 'hoda_9subj_theme_v1';
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let activeSubject = null;
+
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiTimer = null;
+
+    function playCheerSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.09);
+          osc.stop(ctx.currentTime + i * 0.09 + 0.26);
+        });
+      } catch (_) {}
+    }
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiCanvas.style.display = 'block';
+      const colors = ['#38bdf8', '#4ade80', '#fbbf24', '#fb7185', '#a78bfa'];
+      confettiPieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * 200,
+        w: 6 + Math.random() * 7,
+        h: 10 + Math.random() * 10,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      clearTimeout(confettiTimer);
+      const start = performance.now();
+      function frame(now) {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        if (now - start < 3200) {
+          requestAnimationFrame(frame);
+        } else {
+          confettiCanvas.style.display = 'none';
+        }
+      }
+      requestAnimationFrame(frame);
+      playCheerSound();
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function applyTheme() {
+      const t = localStorage.getItem(THEME_KEY) || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    document.getElementById('themeBtn').onclick = () => {
+      const cur = localStorage.getItem(THEME_KEY) || 'dark';
+      localStorage.setItem(THEME_KEY, cur === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    };
+
+    document.getElementById('resetAllBtn').onclick = () => {
+      progress = {};
+      saveProgress();
+      renderAll();
+    };
+
+    function getQuestionEntries(subId) {
+      const subMap = progress[subId] || {};
+      return Object.entries(subMap).filter(([k, v]) => k !== '_celebrated' && v && typeof v === 'object');
+    }
+
+    function getTierCounts(subId) {
+      const subMap = progress[subId] || {};
+      const tiers = [0, 0, 0, 0];
+      for (let i = 0; i < 20; i++) {
+        if (subMap[i] && subMap[i].isRight) {
+          tiers[Math.floor(i / 5)]++;
+        }
+      }
+      return tiers;
+    }
+
+    function getSolvedCount(subId) {
+      return getQuestionEntries(subId).length;
+    }
+
+    function getScoreCount(subId) {
+      return getQuestionEntries(subId).filter(([, v]) => v.isRight).length;
+    }
+
+    function renderStats() {
+      const totalSubjects = SUBJECT_META.length;
+      const coreCount = SUBJECT_META.filter(s => s.group === 'core').length;
+      const nonCoreCount = totalSubjects - coreCount;
+      const totalQuestions = totalSubjects * 20;
+      let totalSolved = 0;
+      let totalScore = 0;
+      SUBJECT_META.forEach(s => {
+        totalSolved += getSolvedCount(s.id);
+        totalScore += getScoreCount(s.id);
+      });
+      const pct = Math.round((totalScore / totalQuestions) * 100);
+
+      document.getElementById('headerSubtitle').textContent =
+        `الترم الأول 2026/2027 • ${coreCount} مواد أساسية + ${nonCoreCount} مواد غير مضافة × 20 سؤال (${totalQuestions} سؤالاً)`;
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card"><div><div class="stat-label">إجمالي المواد</div><div class="stat-val">${totalSubjects}</div></div><div class="stat-ico">📚</div></div>
+        <div class="stat-card"><div><div class="stat-label">إجمالي الأسئلة</div><div class="stat-val">${totalQuestions}</div></div><div class="stat-ico">🎯</div></div>
+        <div class="stat-card"><div><div class="stat-label">الأسئلة المحلولة</div><div class="stat-val">${totalSolved} / ${totalQuestions}</div></div><div class="stat-ico">✍️</div></div>
+        <div class="stat-card"><div><div class="stat-label">الدرجة الكلية / الإتقان</div><div class="stat-val">${totalScore} (${pct}%)</div></div><div class="stat-ico">🏆</div></div>
+      `;
+    }
+
+    function cardHTML(s) {
+      const labels = ['خفيفة', 'متوسطة', 'قوية', 'أوائل'];
+      const solved = getSolvedCount(s.id);
+      const score = getScoreCount(s.id);
+      const tiers = getTierCounts(s.id);
+      return `
+        <article class="subj-card">
+          <div class="subj-top">
+            <div class="subj-ico">${s.icon}</div>
+            <div>
+              <h3 class="subj-name">${s.name}</h3>
+              <p class="subj-desc">${s.desc}</p>
+            </div>
+          </div>
+          <div class="subj-meta">
+            <span>تم حل: ${solved} / 20</span>
+            <span>الدرجة: ${score} / 20</span>
+          </div>
+          <div class="tiers">
+            ${labels.map((lbl, idx) => `<div class="tier"><span>${lbl}</span>${tiers[idx]} / 5</div>`).join('')}
+          </div>
+          <button class="start-btn" type="button" onclick="openSubject('${s.id}')">ابدأ الاختبار</button>
+        </article>
+      `;
+    }
+
+    function renderSubjects() {
+      document.getElementById('coreGrid').innerHTML =
+        SUBJECT_META.filter(s => s.group === 'core').map(cardHTML).join('');
+      document.getElementById('nonCoreGrid').innerHTML =
+        SUBJECT_META.filter(s => s.group === 'noncore').map(cardHTML).join('');
+    }
+
+    function openSubject(subId) {
+      activeSubject = subId;
+      renderQuiz();
+      document.getElementById('quizPanel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeSubject() {
+      activeSubject = null;
+      document.getElementById('quizPanel').style.display = 'none';
+    }
+
+    function answerQ(subId, qIdx, optIdx) {
+      const item = BANK[subId][qIdx];
+      if (!progress[subId]) progress[subId] = {};
+      progress[subId][qIdx] = {
+        chosen: optIdx,
+        isRight: optIdx === item.a,
+        rightText: item.o[item.a]
+      };
+      saveProgress();
+      renderAll();
+
+      const solvedNow = getSolvedCount(subId);
+      if (solvedNow === 20 && !progress[subId]._celebrated) {
+        progress[subId]._celebrated = true;
+        saveProgress();
+        launchConfetti();
+        renderQuiz();
+      }
+    }
+
+    function renderQuiz() {
+      const panel = document.getElementById('quizPanel');
+      if (!activeSubject) {
+        panel.style.display = 'none';
+        return;
+      }
+      const meta = SUBJECT_META.find(s => s.id === activeSubject);
+      const list = BANK[activeSubject];
+      const map = progress[activeSubject] || {};
+      const solved = getSolvedCount(activeSubject);
+      const score = getScoreCount(activeSubject);
+      panel.style.display = 'block';
+
+      const banner = solved === 20
+        ? `<div class="celebrate-banner">
+             <span>🎉 مبروك! خلّصت ${meta.name} بالكامل — درجتك: ${score} / 20</span>
+             <button class="btn" type="button" onclick="launchConfetti()">زغردة تاني</button>
+           </div>`
+        : '';
+
+      const tierNames = ['خفيفة (1-5)', 'متوسطة (6-10)', 'قوية (11-15)', 'أوائل (16-20)'];
+      panel.innerHTML = `
+        <div class="quiz-head">
+          <div>
+            <h2 style="margin:0;">${meta.icon} ${meta.name}</h2>
+            <div class="subtitle">الدرجة: ${score} / 20 • تم حل: ${solved} / 20</div>
+          </div>
+          <button class="btn" type="button" onclick="closeSubject()">العودة للمواد</button>
+        </div>
+        ${banner}
+        ${list.map((item, idx) => {
+          const state = map[idx];
+          const tier = tierNames[Math.floor(idx / 5)];
+          const fb = state
+            ? (state.isRight
+                ? '<div class="fb ok">صح</div>'
+                : `<div class="fb bad">خطأ — الصح: ${state.rightText}</div>`)
+            : '';
+          return `
+            <div class="q-card">
+              <div class="q-top">
+                <strong>${idx + 1}. ${item.q}</strong>
+                <span class="pill">${tier}</span>
+              </div>
+              <div class="opts">
+                ${item.o.map((opt, oi) => {
+                  let cls = 'opt';
+                  if (state && state.chosen === oi) cls += state.isRight ? ' ok' : ' bad';
+                  return `<button class="${cls}" type="button" onclick="answerQ('${activeSubject}', ${idx}, ${oi})">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${fb}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderSubjects();
+      renderQuiz();
+    }
+
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
